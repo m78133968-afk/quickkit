@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Counter – Count Words, Characters &amp; Reading Time | QuickKit</title>
+<meta name="description" content="Free online word counter. Count words, characters, sentences, paragraphs and estimate reading time instantly.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html">Quick<span>Kit</span></a>
+<nav><a href="index.html">Tools</a><a href="pro.html" class="pro">Go Pro</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Word Counter</h1>
+<p class="lead">Paste or type your text to count words and characters instantly.</p>
+<div class="panel">
+<textarea id="t" placeholder="Start typing or paste your text here..."></textarea>
+<div class="stats">
+<div class="stat"><b id="w">0</b>Words</div>
+<div class="stat"><b id="c">0</b>Characters</div>
+<div class="stat"><b id="cn">0</b>No spaces</div>
+<div class="stat"><b id="s">0</b>Sentences</div>
+<div class="stat"><b id="p">0</b>Paragraphs</div>
+<div class="stat"><b id="r">0</b>Min to read</div>
+</div>
+</div>
+<div class="ad-slot">Ad slot (728x90)</div>
+<div class="panel"><h2>About this tool</h2>
+<p>Handy for essays, social media posts, SEO titles and meta descriptions. Reading time assumes 230 words per minute.</p></div>
+</main>
+<footer><div class="wrap"><a href="privacy.html">Privacy</a><a href="pro.html">Pro</a> © QuickKit</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+$('t').oninput=()=>{
+  const t=$('t').value;
+  const words=(t.trim().match(/\S+/g)||[]).length;
+  $('w').textContent=words;
+  $('c').textContent=t.length;
+  $('cn').textContent=t.replace(/\s/g,'').length;
+  $('s').textContent=(t.match(/[^.!?]+[.!?]+/g)||[]).length;
+  $('p').textContent=t.split(/\n+/).filter(x=>x.trim()).length;
+  $('r').textContent=words?Math.max(1,Math.round(words/230)):0;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Image Compressor – Reduce JPG, PNG, WebP Size Online | QuickKit</title>
+<meta name="description" content="Compress images online for free. Reduce JPG, PNG and WebP file size right in your browser. No upload, no sign-up.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html">Quick<span>Kit</span></a>
+<nav><a href="index.html">Tools</a><a href="pro.html" class="pro">Go Pro</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Image Compressor</h1>
+<p class="lead">Compress images in your browser. Nothing is uploaded.</p>
+<div class="panel">
+<label for="file">Choose images</label>
+<input type="file" id="file" accept="image/*" multiple>
+<div class="row">
+<div><label for="q">Quality: <span id="qv">75</span>%</label><input type="range" id="q" min="20" max="95" value="75"></div>
+<div><label for="fmt">Output format</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div>
+</div>
+<p><small id="limit">Free: up to 3 images at a time. <a href="pro.html">Pro</a> removes the limit.</small></p>
+<div id="out"></div>
+</div>
+<div class="ad-slot">Ad slot (728x90)</div>
+<div class="panel">
+<h2>How to compress images online</h2>
+<p>Pick one or more images, set the quality, and download the smaller versions. A quality of 70 to 80% usually keeps the picture looking the same while cutting file size by half or more. Smaller images make your website load faster and fit email attachment limits.</p>
+</div>
+</main>
+<footer><div class="wrap"><a href="privacy.html">Privacy</a><a href="pro.html">Pro</a> © QuickKit</div></footer>
+<script>
+const FREE_LIMIT=3;
+const $=id=>document.getElementById(id);
+$('q').oninput=()=>$('qv').textContent=$('q').value;
+function fmt(n){return n>1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(0)+' KB'}
+$('file').onchange=async e=>{
+  const files=[...e.target.files].slice(0,FREE_LIMIT);
+  $('out').innerHTML='';
+  for(const f of files){
+    const img=new Image();
+    img.src=URL.createObjectURL(f);
+    await img.decode();
+    const c=document.createElement('canvas');
+    c.width=img.naturalWidth;c.height=img.naturalHeight;
+    const ctx=c.getContext('2d');
+    if($('fmt').value==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height)}
+    ctx.drawImage(img,0,0);
+    c.toBlob(b=>{
+      const ext=$('fmt').value==='image/jpeg'?'jpg':'webp';
+      const url=URL.createObjectURL(b);
+      const saved=Math.max(0,Math.round((1-b.size/f.size)*100));
+      const d=document.createElement('div');
+      d.className='stat';d.style.margin='8px 0';
+      d.innerHTML=`<b>${f.name}</b>${fmt(f.size)} → ${fmt(b.size)} (−${saved}%) <a class="btn" style="padding:4px 12px;margin-left:8px" download="${f.name.replace(/\.[^.]+$/,'')}-compressed.${ext}" href="${url}">Download</a>`;
+      $('out').appendChild(d);
+    },$('fmt').value,$('q').value/100);
+  }
+};
+</script>
+</body>
+</html>
